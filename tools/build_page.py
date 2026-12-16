@@ -187,15 +187,15 @@ def main() -> None:
 
     # Videos promocionales (carpeta agregar/): assets/video/<slug>.mp4 + póster .webp
     VIDEOS = [
-        ("papa-noel-grinch", "Papá Noel y el Grinch — disfraces navideños"),
-        ("mascaras-1", "Alquiler de máscaras"),
-        ("osito-romantico", "El Osito Romántico — detalles y sorpresas"),
-        ("botargas", "Alquiler de botargas"),
-        ("mascaras-2", "Máscaras de terror y personajes"),
-        ("ojotas-llaquis", "Alquiler de ojotas o llaquis"),
+        ("papa-noel-grinch", "Papá Noel y el Grinch — venta y alquiler"),
+        ("mascaras-1", "Máscaras — venta y alquiler"),
+        ("osito-romantico", "El Osito Romántico — detalles en venta"),
+        ("botargas", "Botargas — venta y alquiler"),
+        ("mascaras-2", "Máscaras de personajes — venta y alquiler"),
+        ("ojotas-llaquis", "Ojotas o llaquis — venta y alquiler"),
         ("detalles-tienda", "Detalles Raíces y Surcos en tienda"),
         ("trajes-alegoricos", "Alquiler de trajes alegóricos"),
-        ("cuy-loquillo", "El Cuy Loquillo — la sorpresa que baila"),
+        ("cuy-loquillo", "El Cuy Loquillo — sorpresa en venta"),
         ("collage-tienda", "Nuestra tienda y eventos"),
         ("conjunto-tipico", "Conjunto típico — bombo baile"),
     ]
