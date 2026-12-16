@@ -369,3 +369,17 @@ section[id] { scroll-margin-top: 88px; }
 .ad-card-body { display: grid; gap: .5rem; padding: 1rem; background: var(--panel-2); }
 .ad-card .ad-body { min-height: 250px; }
 .ad-body ins.adsbygoogle { margin-inline: auto; }
+
+/* Videos promocionales (sección #videos): tira deslizable con snap */
+.video-strip {
+  display: flex; gap: 1px; background: var(--line);
+  border-block: 1px solid var(--line); padding: 1px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.video-card { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; background: #000; margin: 0; }
+.video-card video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #000; cursor: pointer; }
+.video-card figcaption {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .06em;
+  color: var(--lime); padding: .6rem .9rem;
+  border-top: 1px solid var(--line); background: var(--panel);
+}

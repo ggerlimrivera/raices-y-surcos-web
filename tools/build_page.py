@@ -185,8 +185,34 @@ def main() -> None:
         f'            <option value="{html.escape(name, quote=True)}">'
         for _i, _s, name, _c in CATALOG)
 
+    # Videos promocionales (carpeta agregar/): assets/video/<slug>.mp4 + póster .webp
+    VIDEOS = [
+        ("papa-noel-grinch", "Papá Noel y el Grinch — disfraces navideños"),
+        ("mascaras-1", "Alquiler de máscaras"),
+        ("osito-romantico", "El Osito Romántico — detalles y sorpresas"),
+        ("botargas", "Alquiler de botargas"),
+        ("mascaras-2", "Máscaras de terror y personajes"),
+        ("ojotas-llaquis", "Alquiler de ojotas o llaquis"),
+        ("detalles-tienda", "Detalles Raíces y Surcos en tienda"),
+        ("trajes-alegoricos", "Alquiler de trajes alegóricos"),
+        ("cuy-loquillo", "El Cuy Loquillo — la sorpresa que baila"),
+        ("collage-tienda", "Nuestra tienda y eventos"),
+        ("conjunto-tipico", "Conjunto típico — bombo baile"),
+    ]
+    video_cards = []
+    for slug, caption in VIDEOS:
+        assert (ROOT / "assets" / "video" / f"{slug}.mp4").exists(), f"Missing video {slug}"
+        e_cap = html.escape(caption, quote=True)
+        video_cards.append(
+            f'          <figure class="video-card reveal">\n'
+            f'            <video muted loop playsinline preload="none" data-autoplay poster="assets/img/{slug}-poster.webp?v=20261216" aria-label="{e_cap}"><source src="assets/video/{slug}.mp4?v=20261216" type="video/mp4"></video>\n'
+            f'            <figcaption>{e_cap}</figcaption>\n'
+            f'          </figure>'
+        )
+
     tpl = (ROOT / "tools" / "index.template.html").read_text(encoding="utf-8")
     tpl = tpl.replace("%%CATALOG_CARDS%%", "\n".join(cards))
+    tpl = tpl.replace("%%VIDEO_CARDS%%", "\n".join(video_cards))
     tpl = tpl.replace("%%DATALIST_OPTIONS%%", options)
     tpl = tpl.replace("%%COUNT_TOTAL%%", str(len(CATALOG)))
     for key, label in CATEGORIES.items():
